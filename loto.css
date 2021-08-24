@@ -20,6 +20,10 @@ body h1 {
 }
 div.content {
     background-color: red;
+    
+}
+nav {
+  margin-bottom: 20px;
 }
 div .header {
   display: inline;

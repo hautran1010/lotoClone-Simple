@@ -28,12 +28,12 @@ $(document).ready(function(){
           $('div:nth-child('+(arr[i] + 2)+')').addClass('flip-it').addClass('content');
           setTimeout(function(){
             $blocks.removeClass('flip-it')
-            if (play){
-              i++
-              $start.click()
-              audioObj.pause()
-            }
           },7000)
+          if (play){
+            i++
+            $start.click()
+            audioObj.pause()
+          } 
  
         })
 
@@ -51,10 +51,7 @@ $(document).ready(function(){
               $continue.css('display','inline')
               audioObj.pause()
               audioObj.currentTime = audioObj.played.end(0)
-            })
-            
-    
-        
+            })   
      })
      $restart.on('click', function(){
       location.reload()
