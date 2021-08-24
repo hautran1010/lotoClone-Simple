@@ -34,22 +34,26 @@ $(document).ready(function(){
               audioObj.pause()
             }
           },7000)
-          
+ 
         })
-         // stop play
-      $stop.on('click', function(){
-        play = false 
-        $stop.css('display', 'none')
-        $continue.css('display','inline')
-        audioObj.pause()
-      }) 
-      // continue playing
-      $continue.on('click', function(){
-        play = true
-        $stop.css('display', 'inline')
-        $continue.css('display','none')
-        audioObj.play()
-      })
+
+        // continue playing
+        $continue.on('click', function(){
+          play = true
+          $stop.css('display', 'inline')
+          $continue.css('display','none')
+          audioObj.play()
+        })
+          // stop play
+            $stop.on('click', function(){
+              play = false 
+              $stop.css('display', 'none')
+              $continue.css('display','inline')
+              audioObj.pause()
+              audioObj.currentTime = audioObj.played.end(0)
+            })
+            
+    
         
      })
      $restart.on('click', function(){
