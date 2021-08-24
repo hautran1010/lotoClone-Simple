@@ -22,19 +22,19 @@ $(document).ready(function(){
       $start.css('display', 'none')
       url = `audio\\raoloto${arr[i]}.webm`;
       var audioObj = new Audio(url)
-      audioObj.play()
-        $(audioObj).on('ended', function(){
+      play && audioObj.play()
+      $(audioObj).on('ended', function(){
           audioObj.currentTime = 0
           $('div:nth-child('+(arr[i] + 2)+')').addClass('flip-it').addClass('content');
           setTimeout(function(){
             $blocks.removeClass('flip-it')
-          },10000)
-          if (play){
-            i++
-            $start.click()
-          } else {
-            audioObj.pause()
-          }
+            if (play){
+              i++
+              $start.click()
+              audioObj.pause()
+            }
+          },7000)
+          
         })
          // stop play
       $stop.on('click', function(){
