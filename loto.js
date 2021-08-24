@@ -14,6 +14,7 @@ $(document).ready(function(){
      var $stop = $('.stop')
      var $continue = $('.continue')
      $continue.css('display','none')
+     $stop.css('display','none')
      var $restart = $('.restart')
      var play = true
      
@@ -29,12 +30,11 @@ $(document).ready(function(){
           setTimeout(function(){
             $blocks.removeClass('flip-it')
           },7000)
+        
           if (play){
             i++
             $start.click()
-            audioObj.pause()
           } 
- 
         })
 
         // continue playing
