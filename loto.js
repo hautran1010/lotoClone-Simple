@@ -1,4 +1,5 @@
 $(document).ready(function(){
+  var $audio = $('#audio')
     var random =  Math.floor(Math.random() * 90) + 2
      var arr = [];
      arr.push(random);
@@ -6,56 +7,62 @@ $(document).ready(function(){
         var r = Math.floor(Math.random() * 90 + 2);
         if(arr.indexOf(r) === -1) arr.push(r)
      }
-    var i = 0
-    var url = `audio\\raoloto${arr[i]}.webm`;
+   var i = 0
    function deploy(){
-     var $blocks = $('div')
-     var $start = $('.start')
-     var $stop = $('.stop')
-     var $continue = $('.continue')
-     $continue.css('display','none')
-     $stop.css('display','none')
-     var $restart = $('.restart')
-     var play = true
-     
-     $start.on('click', function(){
-      console.log(url)
+    var $blocks = $('div')
+    var $start = $('.start')
+    var $stop = $('.stop')
+    var $continue = $('.continue')
+    var $restart = $('.restart')
+    resetButton()
+    $start.on('click', function(){
+      showButton()
       $start.css('display', 'none')
-      url = `audio\\raoloto${arr[i]}.webm`;
-      var audioObj = new Audio(url)
-      play && audioObj.play()
-      $(audioObj).on('ended', function(){
-          audioObj.currentTime = 0
-          $('div:nth-child('+(arr[i] + 2)+')').addClass('flip-it').addClass('content');
-          setTimeout(function(){
-            $blocks.removeClass('flip-it')
-          },7000)
-        
-          if (play){
-            i++
-            $start.click()
-          } 
-        })
+      url = `audio\\raoloto${arr[i]}.webm`
+      
+      $audio.attr('src', url)
+      $audio.trigger('load')
+      $audio.trigger('play')
+      
+    })
 
-        // continue playing
-        $continue.on('click', function(){
-          play = true
-          $stop.css('display', 'inline')
-          $continue.css('display','none')
-          audioObj.play()
-        })
-          // stop play
-            $stop.on('click', function(){
-              play = false 
-              $stop.css('display', 'none')
-              $continue.css('display','inline')
-              audioObj.pause()
-              audioObj.currentTime = audioObj.played.end(0)
-            })   
-     })
+    $audio.on('ended', function(){
+      $('div:nth-child('+(arr[i] + 2)+')').addClass('flip-it').addClass('content')
+      setTimeout(function(){
+        $blocks.removeClass('flip-it')
+      },7000)
+      i++
+      i === 90 && location.reload()
+      $start.click()
+    })
+
+    $continue.on('click', function(){
+        
+        $stop.css('display', 'inline')
+        $continue.css('display','none')
+        $audio.trigger('play')
+    })
+    
+    $stop.on('click', function(){
+        
+        $stop.css('display', 'none')
+        $continue.css('display','inline')
+        $audio.trigger('pause')
+    }) 
+
      $restart.on('click', function(){
-      location.reload()
-     }) 
+        location.reload()
+    }) 
+    function resetButton(){
+      $continue.css('display', 'none')
+      $restart.css('display', 'none')
+      $stop.css('display', 'none')
+    }
+    function showButton(){
+      $continue.css('display', 'none')
+      $restart.css('display', 'inline')
+      $stop.css('display', 'inline')
+    }
    }
    deploy();
  });
