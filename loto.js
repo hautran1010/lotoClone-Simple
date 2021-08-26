@@ -1,12 +1,12 @@
 $(document).ready(function(){
   var $audio = $('#audio')
-    var random =  Math.floor(Math.random() * 90) + 2
-     var arr = [];
-     arr.push(random);
+    var arr = [];
      while(arr.length < 90){
-        var r = Math.floor(Math.random() * 90 + 2);
+        var r = Math.floor(Math.random() * 90 + 1);
         if(arr.indexOf(r) === -1) arr.push(r)
      }
+  
+
    var i = 0
    function deploy(){
     var $blocks = $('div')
@@ -32,7 +32,10 @@ $(document).ready(function(){
         $blocks.removeClass('flip-it')
       },7000)
       i++
-      i === 90 && location.reload()
+      console.log(i)
+      if (i === 90) {
+        location.reload()
+      }
       $start.click()
     })
 
@@ -43,8 +46,7 @@ $(document).ready(function(){
         $audio.trigger('play')
     })
     
-    $stop.on('click', function(){
-        
+    $stop.on('click', function(){   
         $stop.css('display', 'none')
         $continue.css('display','inline')
         $audio.trigger('pause')
