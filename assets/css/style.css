@@ -1,0 +1,275 @@
+@import url(https://fonts.googleapis.com/css?family=Open+Sans:300,400,700);
+
+:root {
+  --color-primary: #496E8C;
+  --color-accent: #B6EFDF;
+  --color-called: #D93838;
+  --color-ok: #2E8B57;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 4vh 5vw;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-family: "Open Sans", helvetica, sans-serif;
+  font-weight: 300;
+  line-height: 1.5;
+  color: #333;
+}
+
+h1 {
+  margin: 0 0 2vh;
+  color: var(--color-primary);
+  text-align: center;
+  padding-bottom: 1.5vh;
+  border-bottom: 4px solid var(--color-accent);
+}
+
+/* ----- Số vừa kêu + lịch sử gần ----- */
+
+.status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+
+.current {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 10rem;
+  padding: 0.5rem 1.5rem 1rem;
+  border-radius: 12px;
+  background: var(--color-primary);
+  color: var(--color-accent);
+}
+
+.current-label {
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.current-number {
+  font-size: clamp(4rem, 12vw, 8rem);
+  font-weight: 700;
+  line-height: 1;
+  color: white;
+}
+
+.current-number.pop {
+  animation: pop 0.6s ease;
+}
+
+@keyframes pop {
+  0% { transform: scale(0.4); opacity: 0; }
+  70% { transform: scale(1.15); opacity: 1; }
+  100% { transform: scale(1); }
+}
+
+.counter {
+  margin: 0 0 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 400;
+  color: var(--color-primary);
+}
+
+.recent-label {
+  margin: 0 0 0.25rem;
+  font-size: 0.9rem;
+}
+
+.recent,
+.history-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.recent li,
+.history-list li {
+  min-width: 2.5rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 6px;
+  text-align: center;
+  font-weight: 400;
+  background: var(--color-accent);
+  color: var(--color-primary);
+}
+
+.recent li {
+  font-size: 1.4rem;
+}
+
+/* ----- Nút điều khiển ----- */
+
+.controls {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+button {
+  padding: 0.5rem 1.2rem;
+  border: 2px solid var(--color-primary);
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 400;
+  color: var(--color-primary);
+  background: white;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--color-accent);
+}
+
+.btn-start,
+.btn-check {
+  color: white;
+  background: var(--color-primary);
+}
+
+.btn-kinh {
+  color: white;
+  border-color: var(--color-called);
+  background: var(--color-called);
+}
+
+/* ----- Bảng số ----- */
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 0.3rem;
+}
+
+.cell {
+  height: 7vh;
+  min-height: 2rem;
+  line-height: max(7vh, 2rem);
+  text-align: center;
+  background: var(--color-primary);
+  color: var(--color-accent);
+  position: relative;
+  z-index: 1;
+  transform: scale(0.99) rotateY(0deg);
+  transform-style: preserve-3d;
+  transition: all 0.8s ease;
+  will-change: background, transform, color, z-index;
+}
+
+.cell.called {
+  background: var(--color-called);
+  color: white;
+}
+
+.cell.flip-it {
+  transform: scale(2) rotateY(360deg);
+  z-index: 2;
+}
+
+/* ----- Thứ tự đã kêu ----- */
+
+.history {
+  margin-top: 1.5rem;
+}
+
+.history summary {
+  cursor: pointer;
+  margin-bottom: 0.5rem;
+  color: var(--color-primary);
+  font-weight: 400;
+}
+
+/* ----- Hộp thoại Kinh ----- */
+
+.kinh-dialog {
+  width: min(28rem, 92vw);
+  border: none;
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+
+.kinh-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.kinh-dialog h2 {
+  margin-top: 0;
+  color: var(--color-called);
+}
+
+.kinh-inputs {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.5rem;
+}
+
+.kinh-inputs input {
+  width: 100%;
+  padding: 0.5rem 0.25rem;
+  font: inherit;
+  font-size: 1.25rem;
+  text-align: center;
+  border: 2px solid var(--color-primary);
+  border-radius: 6px;
+}
+
+.kinh-result {
+  min-height: 1.5rem;
+  margin: 1rem 0;
+}
+
+.kinh-result.ok strong {
+  color: var(--color-ok);
+}
+
+.kinh-result.fail strong {
+  color: var(--color-called);
+}
+
+.chip {
+  display: inline-block;
+  margin: 0.5rem 0.4rem 0 0;
+  padding: 0.15rem 0.5rem;
+  border-radius: 6px;
+  font-weight: 400;
+}
+
+.chip-ok {
+  background: #D4F4E2;
+  color: var(--color-ok);
+}
+
+.chip-miss {
+  background: #FADBDB;
+  color: var(--color-called);
+}
+
+.kinh-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+@media (max-width: 600px) {
+  .cell.flip-it {
+    transform: scale(1.5) rotateY(360deg);
+  }
+}
