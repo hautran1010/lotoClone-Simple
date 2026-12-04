@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 320 320" width="320" height="320">
+  <!-- Cành hoa đào hồng, mọc từ góc dưới phải -->
+  <defs>
+    <g id="flower">
+      <g fill="#F7A8B8" stroke="#E27D96" stroke-width="1.2">
+        <path d="M0 0C-8 -6 -8 -16 0 -18C8 -16 8 -6 0 0Z"/>
+        <path d="M0 0C-8 -6 -8 -16 0 -18C8 -16 8 -6 0 0Z" transform="rotate(72)"/>
+        <path d="M0 0C-8 -6 -8 -16 0 -18C8 -16 8 -6 0 0Z" transform="rotate(144)"/>
+        <path d="M0 0C-8 -6 -8 -16 0 -18C8 -16 8 -6 0 0Z" transform="rotate(216)"/>
+        <path d="M0 0C-8 -6 -8 -16 0 -18C8 -16 8 -6 0 0Z" transform="rotate(288)"/>
+      </g>
+      <g stroke="#C2185B" stroke-width="1" stroke-linecap="round">
+        <path d="M0 0L0 -7M0 0L6 -3M0 0L5 5M0 0L-5 5M0 0L-6 -3"/>
+      </g>
+      <circle r="3" fill="#C2185B"/>
+    </g>
+    <g id="bud">
+      <ellipse rx="4" ry="6" fill="#F48FB1" stroke="#D81B60" stroke-width="1"/>
+      <path d="M-3 5Q0 9 3 5" fill="#6B8E23"/>
+    </g>
+  </defs>
+
+  <!-- vẽ như cành mai rồi lật ngang để mọc từ góc phải -->
+  <g transform="translate(320 0) scale(-1 1)">
+    <g fill="none" stroke="#4A2E1E" stroke-linecap="round">
+      <path d="M-5 330C30 270 80 236 128 214S200 150 250 72" stroke-width="10"/>
+      <path d="M128 214C150 220 186 220 216 206" stroke-width="5"/>
+      <path d="M62 266C50 226 56 190 76 158" stroke-width="5"/>
+      <path d="M196 140C214 132 240 130 272 140" stroke-width="4"/>
+      <path d="M226 106C232 88 230 70 222 54" stroke-width="3"/>
+    </g>
+
+    <g>
+      <use xlink:href="#flower" href="#flower" transform="translate(250 72) scale(1.15)"/>
+      <use xlink:href="#flower" href="#flower" transform="translate(216 206) scale(1.1)"/>
+      <use xlink:href="#flower" href="#flower" transform="translate(76 158) scale(1.1)"/>
+      <use xlink:href="#flower" href="#flower" transform="translate(272 140) scale(0.95)"/>
+      <use xlink:href="#flower" href="#flower" transform="translate(168 180) scale(0.9)"/>
+      <use xlink:href="#flower" href="#flower" transform="translate(56 216) scale(0.85)"/>
+      <use xlink:href="#flower" href="#flower" transform="translate(222 54) scale(0.8)"/>
+      <use xlink:href="#flower" href="#flower" transform="translate(110 230) scale(0.75)"/>
+      <use xlink:href="#bud" href="#bud" transform="translate(188 216) rotate(100)"/>
+      <use xlink:href="#bud" href="#bud" transform="translate(230 96) rotate(30)"/>
+      <use xlink:href="#bud" href="#bud" transform="translate(66 188) rotate(-20)"/>
+      <use xlink:href="#bud" href="#bud" transform="translate(30 296) rotate(-60)"/>
+    </g>
+  </g>
+</svg>

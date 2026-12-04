@@ -1,10 +1,28 @@
-@import url(https://fonts.googleapis.com/css?family=Open+Sans:300,400,700);
+@import url(https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;600&family=Playfair+Display:wght@700;900&display=swap);
 
+/* Bảng màu Tết: đỏ son, vàng kim, kem giấy dó */
 :root {
-  --color-primary: #496E8C;
-  --color-accent: #B6EFDF;
-  --color-called: #D93838;
-  --color-ok: #2E8B57;
+  --color-bg: #5E0709;          /* đỏ sẫm, mép nền */
+  --color-bg-light: #9B1219;    /* đỏ, giữa nền */
+  --color-primary: #C8102E;     /* đỏ son */
+  --color-deep: #7A0A0F;        /* đỏ đậm cho chữ trên nền vàng/kem */
+  --color-gold: #F5C542;        /* vàng kim: viền, nền nút */
+  --color-gold-dark: #C9971C;
+  --color-gold-text: #FFE08A;   /* vàng sáng: chữ trên nền đỏ (đủ tương phản) */
+  --color-accent: #FFF4D6;      /* kem giấy dó */
+  --color-called: #8E0B16;      /* ô đã kêu */
+  --color-ok: #2E7D32;
+  --color-peach: #F7A8B8;       /* hoa đào */
+
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-body: "Be Vietnam Pro", helvetica, sans-serif;
+}
+
+/* Playfair mặc định dùng chữ số kiểu cổ (cao thấp lệch nhau): ép về chữ số thẳng hàng */
+.current-number,
+.cell,
+.kinh-inputs input {
+  font-variant-numeric: lining-nums tabular-nums;
 }
 
 *,
@@ -16,20 +34,76 @@
 body {
   margin: 0;
   padding: 4vh 5vw;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  font-family: "Open Sans", helvetica, sans-serif;
+  font-family: var(--font-body);
   font-weight: 300;
   line-height: 1.5;
-  color: #333;
+  color: var(--color-accent);
+  background-color: var(--color-bg);
+  /* hoa văn mây (tường vân) mờ trên nền đỏ tỏa */
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='120' viewBox='0 0 160 120'%3E%3Cg fill='none' stroke='%23F5C542' stroke-opacity='0.07' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 50c0-10 8-18 18-18s18 8 18 18c0-6 5-11 11-11s11 5 11 11c0 4-3 8-7 8H18c-3 0-6-3-6-8z'/%3E%3Cpath d='M30 50c0-5 4-9 9-9'/%3E%3Cpath d='M92 104c0-10 8-18 18-18s18 8 18 18c0-6 5-11 11-11s11 5 11 11c0 4-3 8-7 8H98c-3 0-6-3-6-8z'/%3E%3Cpath d='M110 104c0-5 4-9 9-9'/%3E%3C/g%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 50% 30%, var(--color-bg-light) 0%, var(--color-bg) 75%);
+  background-attachment: fixed;
+}
+
+/* Nội dung chính nằm trên lớp trang trí */
+h1,
+.tagline,
+.status,
+.controls,
+.history {
+  position: relative;
+  z-index: 1;
+}
+
+.status,
+.controls,
+.board,
+.history {
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 h1 {
-  margin: 0 0 2vh;
-  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(2.2rem, 6vw, 3.8rem);
+  letter-spacing: 0.04em;
+  color: var(--color-gold-text);
+  text-shadow: 0 2px 0 var(--color-deep), 0 0 18px rgba(245, 197, 66, 0.35);
+}
+
+/* đường kẻ vàng có hình thoi hai bên tiêu đề */
+h1::before,
+h1::after {
+  content: "";
+  flex: 0 1 8rem;
+  height: 12px;
+  background:
+    linear-gradient(45deg, transparent 35%, var(--color-gold) 35%, var(--color-gold) 65%, transparent 65%) center / 12px 12px no-repeat,
+    linear-gradient(var(--color-gold), var(--color-gold)) center / 100% 2px no-repeat;
+}
+
+.tagline {
+  margin: 0 0 3vh;
   text-align: center;
-  padding-bottom: 1.5vh;
-  border-bottom: 4px solid var(--color-accent);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(1rem, 2.5vw, 1.3rem);
+  letter-spacing: 0.15em;
+  color: var(--color-accent);
 }
 
 /* ----- Số vừa kêu + lịch sử gần ----- */
@@ -43,28 +117,36 @@ h1 {
   margin-bottom: 1.5rem;
 }
 
+/* thẻ kiểu bao lì xì */
 .current {
   display: flex;
   flex-direction: column;
   align-items: center;
-  min-width: 10rem;
-  padding: 0.5rem 1.5rem 1rem;
-  border-radius: 12px;
-  background: var(--color-primary);
-  color: var(--color-accent);
+  min-width: 11rem;
+  padding: 0.75rem 1.75rem 1.1rem;
+  border: 3px solid var(--color-gold);
+  border-radius: 14px;
+  outline: 2px dashed rgba(245, 197, 66, 0.6);
+  outline-offset: -10px;
+  background: linear-gradient(160deg, #A8121D 0%, var(--color-deep) 100%);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), inset 0 0 30px rgba(0, 0, 0, 0.25);
 }
 
 .current-label {
-  font-size: 0.9rem;
+  font-size: 0.85rem;
+  font-weight: 400;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.12em;
+  color: var(--color-accent);
 }
 
 .current-number {
+  font-family: var(--font-display);
   font-size: clamp(4rem, 12vw, 8rem);
-  font-weight: 700;
-  line-height: 1;
-  color: white;
+  font-weight: 900;
+  line-height: 1.05;
+  color: var(--color-gold-text);
+  text-shadow: 0 3px 0 #4A0507, 0 0 24px rgba(255, 224, 138, 0.45);
 }
 
 .current-number.pop {
@@ -80,8 +162,8 @@ h1 {
 .counter {
   margin: 0 0 0.5rem;
   font-size: 1.25rem;
-  font-weight: 400;
-  color: var(--color-primary);
+  font-weight: 600;
+  color: var(--color-gold-text);
 }
 
 .recent-label {
@@ -103,9 +185,10 @@ h1 {
 .history-list li {
   min-width: 2.5rem;
   padding: 0.2rem 0.5rem;
+  border: 1px solid var(--color-gold);
   border-radius: 6px;
   text-align: center;
-  font-weight: 400;
+  font-weight: 600;
   background: var(--color-accent);
   color: var(--color-primary);
 }
@@ -126,37 +209,70 @@ h1 {
 
 button {
   padding: 0.5rem 1.2rem;
-  border: 2px solid var(--color-primary);
-  border-radius: 6px;
+  border: 2px solid var(--color-gold);
+  border-radius: 999px;
   font: inherit;
-  font-weight: 400;
-  color: var(--color-primary);
-  background: white;
+  font-weight: 600;
+  color: var(--color-gold-text);
+  background: transparent;
   cursor: pointer;
+  transition: background 0.2s, color 0.2s, transform 0.1s;
 }
 
 button:hover {
-  background: var(--color-accent);
+  color: var(--color-deep);
+  background: var(--color-gold);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+button:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
 }
 
 .btn-start,
 .btn-check {
-  color: white;
-  background: var(--color-primary);
+  color: var(--color-deep);
+  background: var(--color-gold);
+}
+
+.btn-start:hover,
+.btn-check:hover {
+  background: var(--color-gold-text);
 }
 
 .btn-kinh {
-  color: white;
-  border-color: var(--color-called);
-  background: var(--color-called);
+  padding-left: 1.6rem;
+  padding-right: 1.6rem;
+  border-color: var(--color-gold-text);
+  font-family: var(--font-display);
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  color: var(--color-deep);
+  background: linear-gradient(180deg, var(--color-gold-text) 0%, var(--color-gold) 55%, var(--color-gold-dark) 100%);
+  box-shadow: 0 0 14px rgba(255, 224, 138, 0.5);
+}
+
+.btn-kinh:hover {
+  background: var(--color-gold-text);
 }
 
 /* ----- Bảng số ----- */
 
 .board {
+  position: relative;
+  z-index: 2; /* trên .history để ô đang lật không bị che */
   display: grid;
   grid-template-columns: repeat(10, 1fr);
   gap: 0.3rem;
+  padding: 0.6rem;
+  border: 3px solid var(--color-gold);
+  border-radius: 12px;
+  background: rgba(74, 5, 7, 0.75);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
 }
 
 .cell {
@@ -164,8 +280,13 @@ button:hover {
   min-height: 2rem;
   line-height: max(7vh, 2rem);
   text-align: center;
-  background: var(--color-primary);
-  color: var(--color-accent);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.15rem;
+  border: 1px solid var(--color-gold-dark);
+  border-radius: 4px;
+  background: var(--color-accent);
+  color: var(--color-primary);
   position: relative;
   z-index: 1;
   transform: scale(0.99) rotateY(0deg);
@@ -175,8 +296,10 @@ button:hover {
 }
 
 .cell.called {
+  border-color: var(--color-gold);
   background: var(--color-called);
-  color: white;
+  color: var(--color-gold-text);
+  box-shadow: 0 0 8px rgba(245, 197, 66, 0.55);
 }
 
 .cell.flip-it {
@@ -193,26 +316,32 @@ button:hover {
 .history summary {
   cursor: pointer;
   margin-bottom: 0.5rem;
-  color: var(--color-primary);
-  font-weight: 400;
+  color: var(--color-gold-text);
+  font-weight: 600;
 }
 
 /* ----- Hộp thoại Kinh ----- */
 
 .kinh-dialog {
   width: min(28rem, 92vw);
-  border: none;
+  border: 3px solid var(--color-gold);
+  border-top-width: 10px;
   border-radius: 12px;
   padding: 1.5rem;
+  background: var(--color-accent);
+  color: #3A1A0A;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
 }
 
 .kinh-dialog::backdrop {
-  background: rgba(0, 0, 0, 0.5);
+  background: rgba(60, 4, 6, 0.7);
 }
 
 .kinh-dialog h2 {
   margin-top: 0;
-  color: var(--color-called);
+  font-family: var(--font-display);
+  font-weight: 900;
+  color: var(--color-primary);
 }
 
 .kinh-inputs {
@@ -225,10 +354,19 @@ button:hover {
   width: 100%;
   padding: 0.5rem 0.25rem;
   font: inherit;
+  font-family: var(--font-display);
+  font-weight: 700;
   font-size: 1.25rem;
   text-align: center;
+  color: var(--color-deep);
+  background: white;
   border: 2px solid var(--color-primary);
   border-radius: 6px;
+}
+
+.kinh-inputs input:focus {
+  outline: 3px solid var(--color-gold);
+  outline-offset: 1px;
 }
 
 .kinh-result {
@@ -241,7 +379,7 @@ button:hover {
 }
 
 .kinh-result.fail strong {
-  color: var(--color-called);
+  color: var(--color-primary);
 }
 
 .chip {
@@ -249,7 +387,7 @@ button:hover {
   margin: 0.5rem 0.4rem 0 0;
   padding: 0.15rem 0.5rem;
   border-radius: 6px;
-  font-weight: 400;
+  font-weight: 600;
 }
 
 .chip-ok {
@@ -259,7 +397,7 @@ button:hover {
 
 .chip-miss {
   background: #FADBDB;
-  color: var(--color-called);
+  color: var(--color-primary);
 }
 
 .kinh-actions {
@@ -268,8 +406,189 @@ button:hover {
   gap: 0.5rem;
 }
 
+/* nút trên nền kem của hộp thoại */
+.kinh-actions button {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.kinh-actions button:hover {
+  color: white;
+  background: var(--color-primary);
+}
+
+.kinh-actions .btn-check {
+  border-color: var(--color-primary);
+  color: white;
+  background: var(--color-primary);
+}
+
+.kinh-actions .btn-check:hover {
+  background: var(--color-deep);
+}
+
+/* ----- Trang trí Tết ----- */
+
+.deco {
+  pointer-events: none;
+  user-select: none;
+}
+
+/* đèn lồng treo hai góc trên, cuộn theo trang */
+.lantern {
+  position: absolute;
+  top: 0;
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: top center;
+  animation: swing 4s ease-in-out infinite alternate;
+}
+
+.lantern-left { left: max(2vw, 0.5rem); }
+.lantern-right { right: max(2vw, 0.5rem); animation-delay: -2s; }
+
+.lantern::before { /* dây treo */
+  content: "";
+  width: 2px;
+  height: 3.5rem;
+  background: var(--color-gold);
+}
+
+.lantern-body {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 4rem;
+  height: 3.4rem;
+  border-top: 5px solid var(--color-gold);
+  border-bottom: 5px solid var(--color-gold);
+  border-radius: 50% / 42%;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 14px, rgba(122, 10, 15, 0.35) 14px 16px),
+    radial-gradient(circle at 50% 40%, #FF5A4D 0%, var(--color-primary) 55%, var(--color-called) 100%);
+  box-shadow: 0 0 22px rgba(255, 90, 77, 0.55);
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 0.95rem;
+  color: var(--color-gold-text);
+}
+
+.lantern-body::after { /* tua rua */
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 8px;
+  height: 1.8rem;
+  margin-left: -4px;
+  margin-top: 5px;
+  border-radius: 0 0 4px 4px;
+  background: repeating-linear-gradient(90deg, var(--color-gold) 0 2px, var(--color-gold-dark) 2px 3px);
+}
+
+@keyframes swing {
+  from { transform: rotate(-4deg); }
+  to { transform: rotate(4deg); }
+}
+
+/* cành hoa mai (trái) và hoa đào (phải) ở hai góc dưới */
+.branch {
+  position: fixed;
+  bottom: 0;
+  z-index: 0;
+  width: min(26vw, 320px);
+  height: auto;
+  opacity: 0.95;
+}
+
+.branch-mai { left: 0; }
+.branch-dao { right: 0; }
+
+/* cánh hoa rơi */
+.petals {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.petal {
+  position: absolute;
+  top: -5vh;
+  width: 12px;
+  height: 12px;
+  border-radius: 60% 0 60% 0;
+  background: var(--color-gold);
+  opacity: 0.85;
+  animation: fall 14s linear infinite;
+}
+
+.petal:nth-child(even) { background: var(--color-peach); }
+
+.petal:nth-child(1)  { left: 6%;  animation-duration: 13s; animation-delay: -1s; }
+.petal:nth-child(2)  { left: 15%; animation-duration: 17s; animation-delay: -6s; }
+.petal:nth-child(3)  { left: 27%; animation-duration: 15s; animation-delay: -11s; transform: scale(0.8); }
+.petal:nth-child(4)  { left: 38%; animation-duration: 19s; animation-delay: -3s; }
+.petal:nth-child(5)  { left: 49%; animation-duration: 14s; animation-delay: -9s; }
+.petal:nth-child(6)  { left: 60%; animation-duration: 18s; animation-delay: -14s; }
+.petal:nth-child(7)  { left: 71%; animation-duration: 16s; animation-delay: -5s; }
+.petal:nth-child(8)  { left: 81%; animation-duration: 20s; animation-delay: -12s; }
+.petal:nth-child(9)  { left: 90%; animation-duration: 15s; animation-delay: -8s; }
+.petal:nth-child(10) { left: 96%; animation-duration: 18s; animation-delay: -2s; }
+
+@keyframes fall {
+  0%   { transform: translate(0, 0) rotate(0deg); }
+  25%  { transform: translate(30px, 28vh) rotate(90deg); }
+  50%  { transform: translate(-20px, 56vh) rotate(200deg); }
+  75%  { transform: translate(25px, 84vh) rotate(290deg); }
+  100% { transform: translate(-10px, 112vh) rotate(380deg); }
+}
+
 @media (max-width: 600px) {
+  .cell {
+    font-size: 1rem;
+  }
+
   .cell.flip-it {
     transform: scale(1.5) rotateY(360deg);
+  }
+
+  h1::before,
+  h1::after {
+    flex-basis: 2rem;
+  }
+
+  .lantern {
+    scale: 0.65; /* thuộc tính riêng, không đè transform của animation swing */
+  }
+
+  .lantern::before {
+    height: 1.5rem;
+  }
+
+  .branch {
+    width: 38vw;
+    opacity: 0.5;
+  }
+}
+
+/* Người dùng bật "giảm chuyển động": tắt mọi hiệu ứng động, giữ đổi màu */
+@media (prefers-reduced-motion: reduce) {
+  .lantern,
+  .current-number.pop {
+    animation: none;
+  }
+
+  .petals {
+    display: none;
+  }
+
+  .cell,
+  .cell.flip-it {
+    transition: background 0.3s, color 0.3s;
+    transform: none;
   }
 }
